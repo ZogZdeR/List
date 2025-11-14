@@ -36,10 +36,11 @@ struct list_structure
 static list_data_type const cannary = 0x001ABBA1;
 static size_t const system_buffer_size = 40;
 
-list_errors Dump (list_structure *list, size_t *dump_quantity);
+list_errors Dump (list_structure *list);
 void ListConstructor (list_structure *list, size_t capacity);
 void ListDestructor (list_structure *list);
-list_errors verify (list_structure *list, size_t index);
+list_errors verify (list_structure *list);
+list_structure *ListRealloc (list_structure *list, size_t new_capacity);
 void InsertAfterIndex (list_structure *list, list_data_type element, size_t index);
 void InsertBeforIndex (list_structure *list, list_data_type element, size_t index);
 void Remove (list_structure *list, size_t index);
@@ -48,5 +49,4 @@ size_t Prev (list_structure *list, size_t index);
 size_t Head (list_structure *list);
 size_t Tail (list_structure *list);
 list_structure *Linearisation (list_structure *list, list_structure *new_list);
-//Realloc(up and down) 
 #endif // LIST_FUNC
